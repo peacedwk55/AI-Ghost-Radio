@@ -1,0 +1,49 @@
+# ==================== SECRETS ====================
+# ห้าม commit ไฟล์เหล่านี้เด็ดขาด!
+.env
+credentials/
+*.json.key
+
+# ==================== OUTPUT (ไฟล์ที่สร้างโดยระบบ) ====================
+output/
+data/ghost_radio.db
+data/used_stories.json
+
+# ==================== CACHE / TEMP ====================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ==================== Virtual Environment ====================
+venv/
+.venv/
+env/
+.env.local
+
+# ==================== IDE ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==================== Logs ====================
+logs/
+*.log
+
+# ==================== Test Cache ====================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==================== Audio/Video temp ====================
+*.tmp
+temp_audio/
+temp_video/

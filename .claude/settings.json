@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem \"D:\\\\Project\\\\Demo-Project\\\\Demo-2AI\\\\src\\\\collectors\")",
+      "Bash(Get-ChildItem \"D:\\\\Project\\\\Demo-Project\\\\Demo-2AI\\\\src\\\\curator\")",
+      "Bash(Get-ChildItem \"D:\\\\Project\\\\Demo-Project\\\\Demo-2AI\\\\src\\\\writer\")",
+      "Bash(Get-ChildItem \"D:\\\\Project\\\\Demo-Project\\\\Demo-2AI\\\\src\\\\voice\")",
+      "Bash(Get-ChildItem \"D:\\\\Project\\\\Demo-Project\\\\Demo-2AI\\\\src\\\\video\")",
+      "Bash(python -c ' *)",
+      "WebSearch",
+      "WebFetch(domain:www.enter-books.com)",
+      "WebFetch(domain:th.wikipedia.org)"
+    ]
+  }
+}

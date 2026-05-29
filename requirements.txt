@@ -1,0 +1,46 @@
+# Ghost Radio Bot — Python Dependencies
+# ติดตั้งด้วยคำสั่ง: pip install -r requirements.txt
+
+# AI / LLM
+anthropic>=0.40.0              # Claude API สำหรับเขียนสคริปต์และให้คะแนน
+
+# Text-to-Speech
+elevenlabs>=1.9.0              # TTS สร้างเสียงพิธีกรและคนโทร
+
+# Audio Processing
+pydub>=0.25.1                  # ตัดต่อเสียง ใส่ effect โทรศัพท์
+
+# Video Processing
+moviepy>=1.0.3                 # ประกอบวิดีโอ (wrapper ของ FFmpeg)
+
+# Web Scraping
+beautifulsoup4>=4.12.0         # ดึงข้อมูลจาก Pantip
+lxml>=5.0.0                    # parser เร็วกว่าสำหรับ BeautifulSoup
+requests>=2.32.0               # HTTP requests ทั่วไป
+
+# Reddit API
+praw>=7.8.0                    # ดึงเรื่องจาก r/nosleep, r/Thaihorror
+
+# YouTube API
+google-api-python-client>=2.150.0  # อัปโหลดและดึง analytics
+google-auth>=2.35.0
+google-auth-oauthlib>=1.2.0
+
+# Telegram Bot
+python-telegram-bot>=21.0      # แจ้งเตือนและ approval workflow
+
+# Speech-to-Text (subtitle)
+openai-whisper>=20240930       # แปลงเสียงเป็น subtitle ภาษาไทย
+
+# Database
+sqlalchemy>=2.0.0              # ORM สำหรับ SQLite
+
+# Config / Utils
+python-dotenv>=1.0.0           # โหลด .env file
+pyyaml>=6.0.1                  # อ่าน config.yaml
+schedule>=1.2.0                # cron job รันตามเวลา
+python-dateutil>=2.9.0         # จัดการวันที่
+
+# Dev / Testing
+pytest>=8.0.0
+pytest-asyncio>=0.24.0

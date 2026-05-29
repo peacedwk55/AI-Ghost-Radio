@@ -1,0 +1,104 @@
+# Ghost Radio Bot — Configuration
+# แก้ไขค่าตรงนี้ได้โดยไม่ต้องแก้ไขโค้ด
+
+# ==================== เนื้อหา ====================
+content:
+  channel_name: "Ghost Hotline"
+  target_duration_minutes: 12        # ความยาวคลิปเป้าหมาย (นาที)
+  shorts_duration_seconds: 60        # ความยาว Shorts
+  stories_per_day: 1                 # จำนวนคลิปต่อวัน
+  top_stories_to_present: 5          # ส่งให้ user เลือกกี่เรื่อง
+
+# ==================== ดึงเรื่อง ====================
+collectors:
+  pantip:
+    enabled: true
+    board_id: 28                     # ห้องเรื่องเล่าวิญญาณ Pantip
+    stories_per_run: 20
+    cooldown_hours: 6                # รอกี่ชั่วโมงก่อนดึงซ้ำ
+  reddit:
+    enabled: true
+    subreddits:
+      - nosleep
+      - Thaihorror
+    stories_per_run: 15
+    sort: "top"
+    time_filter: "day"
+  folklore:
+    enabled: true
+    stories_per_run: 10
+  news_rss:
+    enabled: true
+    stories_per_run: 5
+    feeds:
+      - "https://www.example.com/paranormal/feed"  # เปลี่ยนเป็น feed จริง
+
+# ==================== การให้คะแนน ====================
+scoring:
+  min_total_score: 35               # คะแนนขั้นต่ำที่จะรับพิจารณา (max 50)
+  weights:
+    hook: 1.5                       # hook สำคัญมาก — คูณ 1.5
+    drama: 1.0
+    twist: 1.2
+    visual: 0.8
+    length: 0.5
+
+# ==================== เสียง ====================
+voice:
+  host:
+    model_id: "eleven_multilingual_v2"
+    stability: 0.35
+    similarity_boost: 0.75
+    style: 0.65
+    use_speaker_boost: true
+  phone_filter:
+    highpass_hz: 300
+    lowpass_hz: 3400
+    static_noise_db: -30
+    compression_ratio: 4.0
+  background_music:
+    volume: 0.08                    # 8% ของเสียงหลัก
+    fade_in_seconds: 2.0
+    fade_out_seconds: 3.0
+
+# ==================== วิดีโอ ====================
+video:
+  aspect_ratio_long: "16:9"
+  aspect_ratio_shorts: "9:16"
+  resolution: "1920x1080"
+  fps: 30
+  images_per_video: 5               # จำนวนภาพประกอบ
+  ken_burns_scale: 1.08             # zoom effect เบาๆ บนภาพ
+  subtitle:
+    font: "Sarabun"                 # ฟอนต์ภาษาไทย
+    font_size: 52
+    color: "white"
+    border_color: "black"
+    border_width: 3
+
+# ==================== YouTube ====================
+youtube:
+  category_id: "22"                 # People & Blogs
+  privacy_status: "private"         # อัปเป็น private ก่อน user approve
+  default_language: "th"
+  tags_base:
+    - "เรื่องผี"
+    - "เรื่องเล่าผี"
+    - "ผีไทย"
+    - "เรื่องน่ากลัว"
+    - "เรื่องลี้ลับ"
+    - "ghost story"
+    - "thai horror"
+
+# ==================== Automation ====================
+schedule:
+  collect_time: "08:00"             # ดึงเรื่องทุกเช้า
+  daily_report_time: "20:00"        # รายงานสถิติทุกเย็น
+  timezone: "Asia/Bangkok"
+
+# ==================== ระบบ ====================
+system:
+  max_retries: 3                    # retry API calls กี่ครั้ง
+  retry_delay_seconds: 5
+  request_timeout_seconds: 30
+  log_level: "INFO"
